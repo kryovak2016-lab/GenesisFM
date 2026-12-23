@@ -1,44 +1,21 @@
 #pragma once
 #include <JuceHeader.h>
+#include "PluginProcessor.h"
 
-// Forward declaration for the TinySoundFont C-struct
-struct tsf; 
-
-class SF2LoaderAudioProcessor : public juce::AudioProcessor
+class SF2LoaderAudioProcessorEditor : public juce::AudioProcessorEditor
 {
 public:
-    SF2LoaderAudioProcessor();
-    ~SF2LoaderAudioProcessor() override;
+    SF2LoaderAudioProcessorEditor(SF2LoaderAudioProcessor&);
+    ~SF2LoaderAudioProcessorEditor() override;
 
-    void prepareToPlay(double sampleRate, int samplesPerBlock) override;
-    void releaseResources() override;
-    void processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&) override;
-
-    juce::AudioProcessorEditor* createEditor() override;
-    bool hasEditor() const override { return true; }
-
-    const juce::String getName() const override { return JucePlugin_Name; }
-    bool acceptsMidi() const override { return true; }
-    bool producesMidi() const override { return false; }
-    double getTailLengthSeconds() const override { return 0.0; }
-
-    int getNumPrograms() override { return 1; }
-    int getCurrentProgram() override { return 0; }
-    void setCurrentProgram(int) override {}
-    const juce::String getProgramName(int) override { return {}; }
-    void changeProgramName(int, const juce::String&) override {}
-
-    void getStateInformation(juce::MemoryBlock& destData) override;
-    void setStateInformation(const void* data, int sizeInBytes) override;
-
-    // Public method for the UI to call when a file is selected
-    void loadSoundFont(const juce::File& file);
+    void paint(juce::Graphics&) override;
+    void resized() override;
 
 private:
-    double sampleRate = 44100.0;
+    SF2LoaderAudioProcessor& audioProcessor;
     
-    // Pointer to our TinySoundFont instance
-    tsf* soundFont = nullptr;
+    juce::TextButton loadButton { "Load SoundFont (.sf2)" };
+    juce::Label statusLabel;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SF2LoaderAudioProcessor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SF2LoaderAudioProcessorEditor)
 };
