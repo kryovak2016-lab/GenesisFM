@@ -14,41 +14,20 @@ public:
 private:
     SF2LoaderAudioProcessor& audioProcessor;
     
-    juce::TextButton loadButton { "Load SoundFont (.sf2)" };
-    juce::Label statusLabel;
+    // The background image
+    juce::Image backgroundImage;
+    
+    // The Knobs (Wheels and Dials)
+    juce::Slider pitchKnob;
+    juce::Slider modKnob;
+    juce::Slider volumeKnob;
+    juce::Slider attackKnob;
+    
+    // File loader button (we'll put this at the bottom)
+    juce::TextButton loadButton { "LOAD .SF2" };
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SF2LoaderAudioProcessorEditor)
 };
-#include "PluginProcessor.h"
-#include "PluginEditor.h"
-
-SF2LoaderAudioProcessorEditor::SF2LoaderAudioProcessorEditor(SF2LoaderAudioProcessor& p)
-    : AudioProcessorEditor(&p), audioProcessor(p)
-{
-    addAndMakeVisible(loadButton);
-    loadButton.onClick = [this]()
-    {
-        auto chooser = std::make_shared<juce::FileChooser>(
-            "Select a SoundFont file...", 
-            juce::File::getSpecialLocation(juce::File::userDocumentsDirectory), 
-            "*.sf2"
-        );
-
-        auto chooserFlags = juce::FileBrowserComponent::openMode 
-                          | juce::FileBrowserComponent::canSelectFiles;
-
-        chooser->launchAsync(chooserFlags, [this, chooser](const juce::FileChooser& fc)
-        {
-            auto file = fc.getResult();
-            if (file.existsAsFile())
-            {
-                audioProcessor.loadSoundFont(file);
-                statusLabel.setText("Loaded: " + file.getFileName(), juce::dontSendNotification);
-            }
-        });
-    };
-
-    addAndMakeVisible(statusLabel);
     statusLabel.setText("No SoundFont Loaded", juce::dontSendNotification);
     statusLabel.setJustificationType(juce::Justification::centred);
     statusLabel.setColour(juce::Label::textColourId, juce::Colours::white);
