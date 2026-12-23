@@ -24,11 +24,8 @@ target_sources(SF2Loader PRIVATE
 
 target_compile_features(SF2Loader PRIVATE cxx_std_17)
 
-juce_add_binary_data(SF2LoaderData SOURCES Source/background.png)
-
 target_link_libraries(SF2Loader
     PRIVATE
-        SF2LoaderData
         juce::juce_audio_utils
     PUBLIC
         juce::juce_recommended_config_flags
