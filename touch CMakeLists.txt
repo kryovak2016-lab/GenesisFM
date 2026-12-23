@@ -12,7 +12,7 @@ juce_add_plugin(SF2Loader
     PLUGIN_MANUFACTURER_CODE Rtad
     PLUGIN_CODE Sf2l
     FORMATS VST3
-    PRODUCT_NAME "Kaizen SF2 Loader"
+    PRODUCT_NAME "SF2 SoundFont Loader"
 )
 
 juce_generate_juce_header(SF2Loader)
@@ -24,7 +24,6 @@ target_sources(SF2Loader PRIVATE
 
 target_compile_features(SF2Loader PRIVATE cxx_std_17)
 
-# THIS IS THE IMPORTANT PART: We add the image here
 juce_add_binary_data(SF2LoaderData SOURCES Source/background.png)
 
 target_link_libraries(SF2Loader
