@@ -1,5 +1,1 @@
-cd ~/Documents/SF2Loader_VST
-mkdir build
-cd build
-cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release
-ninja
+.github/workflows/build.yml
