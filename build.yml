@@ -1,0 +1,32 @@
+name: Build VST3
+
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Setup MSVC Compiler
+      uses: ilammy/msvc-dev-cmd@v1
+      
+    - name: Install Ninja
+      run: choco install ninja -y
+      
+    - name: Clone JUCE
+      run: git clone https://github.com/juce-framework/JUCE.git ../JUCE
+      
+    - name: Configure CMake
+      run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      
+    - name: Build
+      run: cmake --build build --config Release
+      
+    - name: Upload VST3
+      uses: actions/upload-artifact@v4
+      with:
+        name: SF2Loader-VST3
+        path: build/**/*.vst3
