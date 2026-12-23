@@ -1,1 +1,42 @@
 .github/workflows/build.yml
+name: Build VST3
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Install dependencies
+      run: |
+        choco install ninja cmake -y
+        
+    - name: Clone JUCE
+      run: |
+        git clone https://github.com/juce-framework/JUCE.git ../JUCE
+        
+    - name: Configure CMake
+      run: |
+        mkdir build
+        cd build
+        cmake .. -G Ninja -DCMAKE_BUILD_TYPE=Release
+        
+    - name: Build
+      run: |
+        cd build
+        ninja
+        
+    - name: Upload VST3
+      uses: actions/upload-artifact@v4
+      with:
+        name: SF2Loader-VST3
+        path: build/SF2Loader_artefacts/Release/VST3/*.vst3
