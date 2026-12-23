@@ -1,9 +1,6 @@
-name: Build VST3 Windows
+name: Build VST3
 
-on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 
 jobs:
   build:
@@ -13,14 +10,14 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
       
-    - name: Clone JUCE
-      run: git clone https://github.com/juce-framework/JUCE.git ../JUCE
-      
     - name: Setup MSVC Compiler
       uses: ilammy/msvc-dev-cmd@v1
       
     - name: Install Ninja
       run: choco install ninja -y
+      
+    - name: Clone JUCE
+      run: git clone https://github.com/juce-framework/JUCE.git ../JUCE
       
     - name: Configure CMake
       run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
